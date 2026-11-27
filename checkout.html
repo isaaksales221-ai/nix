@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout · Nix</title>
+  <meta name="description" content="Finalize sua compra na Nix: Pix, cartão em até 10x ou boleto, frete grátis acima de R$ 500 e troca grátis em 30 dias.">
+  <meta name="theme-color" content="#3b4454">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- chegando da sacola: a tela de passagem (ardósia com o logo) já está na primeira pintura e sobe quando a página
+       monta (src/checkout.js) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { if (sessionStorage.getItem('nix-passagem')) { d.classList.add('chegando'); sessionStorage.removeItem('nix-passagem'); } } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__nixViva) d.classList.remove('js', 'chegando'); }, 4000);
+    })();
+  </script>
+  <style>html{color:#121418;background:#e6e8eb}html.chegando{background:#3b4454}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <link rel="preload" href="./assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/checkout-WwIcUFiO.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolando-C9YLV0_F.js">
+  <link rel="stylesheet" crossorigin href="./assets/checkout-B8SaVL5H.css">
+</head>
+<body class="pag-checkout">
+  <div class="passagem" data-passagem aria-hidden="true">
+    <svg class="passagem__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="285 503 2487 1107"><g transform="translate(0.000000,2048.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M18840 15300 c-190 -37 -606 -118 -925 -180 -1117 -215 -1081 -206
+-1177 -305 -92 -95 -830 -1181 -912 -1342 -50 -98 -9 -110 212 -64 202 43
+1463 289 1877 366 356 67 399 93 556 343 51 81 150 237 219 347 552 872 558
+882 514 899 -9 3 -16 6 -17 5 -1 0 -157 -31 -347 -69z"/>
+<path d="M25980 13794 c-530 -34 -775 -63 -1020 -120 -346 -80 -407 -116
+-1100 -644 -36 -27 -137 -102 -225 -166 -88 -64 -185 -136 -215 -159 -70 -54
+-475 -344 -685 -490 -88 -61 -250 -175 -360 -252 -235 -166 -182 -178 -411 96
+-233 278 -505 644 -759 1021 -164 244 -189 267 -307 277 -195 18 -848 -175
+-1363 -404 -574 -255 -1173 -649 -1099 -723 6 -6 60 -24 120 -39 304 -81 383
+-134 758 -520 442 -453 847 -844 1063 -1026 39 -32 69 -64 66 -70 -3 -5 -51
+-44 -106 -85 -113 -83 -537 -415 -649 -508 -328 -272 -416 -345 -578 -486
+-866 -750 -1658 -1615 -2147 -2344 -189 -282 -163 -292 287 -112 501 200 1077
+494 1690 862 528 318 1383 871 1870 1212 295 205 773 526 785 526 6 0 92 -57
+190 -126 204 -143 613 -415 1082 -720 738 -480 882 -609 883 -792 1 -277 -547
+-514 -1751 -756 -449 -91 -1030 -186 -1594 -261 -980 -131 -1767 -211 -3745
+-385 -63 -5 -227 -19 -365 -30 -268 -21 -751 -60 -1060 -85 -312 -26 -1093
+-93 -1510 -131 -344 -31 -714 -67 -1630 -160 -599 -60 -1405 -156 -1900 -225
+-519 -72 -1049 -149 -1242 -179 -103 -17 -262 -42 -353 -56 -1063 -164 -2562
+-451 -3427 -655 -46 -10 -122 -28 -170 -40 -229 -53 -481 -115 -613 -149 -80
+-21 -217 -57 -305 -80 -263 -68 -783 -222 -1108 -327 -69 -22 -44 -35 33 -17
+493 116 1806 352 2715 488 1271 191 3130 403 4380 501 110 8 277 22 370 30
+145 12 414 32 1175 85 673 47 2119 122 3395 175 3448 143 5203 269 6855 491
+2434 326 4253 927 4695 1549 194 273 144 535 -160 841 -230 232 -518 431
+-1340 926 -818 492 -1227 754 -1508 965 -203 153 -318 247 -315 259 3 12 136
+107 568 404 85 58 223 153 305 211 1130 793 1970 1355 2790 1866 234 146 295
+183 573 348 75 45 137 86 140 93 9 27 -76 42 -403 73 -208 20 -1074 35 -1265
+23z"/>
+<path d="M17670 13039 c-350 -33 -782 -116 -1220 -235 -396 -107 -504 -152
+-598 -247 -58 -59 -241 -343 -563 -872 -510 -840 -1007 -1438 -1659 -1996
+-199 -170 -457 -338 -583 -379 -92 -29 -89 40 17 356 130 386 267 716 638
+1534 349 769 357 790 365 998 9 221 -42 362 -191 520 -164 175 -461 276 -734
+251 -426 -39 -1054 -332 -1888 -881 -166 -109 -259 -173 -594 -407 -464 -324
+-1330 -991 -1691 -1301 -39 -34 -73 -59 -76 -56 -3 3 8 27 24 53 17 26 77 129
+133 228 57 99 129 223 160 275 31 52 97 163 145 245 188 322 224 385 300 515
+43 74 113 194 156 265 131 221 185 317 243 434 195 388 160 579 -124 666 -409
+124 -1967 -272 -3111 -793 -36 -16 -103 -47 -150 -68 -258 -116 -842 -425
+-1119 -592 -766 -461 -1416 -969 -1823 -1425 -92 -103 -109 -127 -88 -127 5 0
+101 40 214 90 983 429 1903 743 2717 925 453 101 474 97 366 -79 -23 -39 -81
+-136 -128 -216 -47 -80 -123 -210 -170 -290 -736 -1255 -1259 -2299 -1688
+-3370 -212 -528 -480 -1342 -468 -1423 6 -42 34 -27 198 104 710 568 1442
+1063 2155 1459 254 141 297 170 362 248 411 489 1101 1211 1598 1673 831 770
+1760 1426 2291 1618 206 74 209 50 43 -399 -44 -118 -97 -260 -119 -315 -191
+-495 -385 -1100 -474 -1483 -156 -666 -100 -1115 171 -1362 117 -107 237 -145
+433 -138 113 5 136 9 249 46 477 161 1054 583 1790 1307 452 446 1053 1094
+1247 1344 49 64 72 65 39 1 -17 -33 -104 -253 -162 -410 -205 -557 -286 -903
+-287 -1235 -1 -428 138 -710 419 -847 173 -85 402 -86 689 -3 976 283 2714
+1737 4146 3469 131 159 152 198 83 163 -33 -18 -438 -280 -742 -481 -1039
+-688 -1595 -1019 -1951 -1159 -203 -81 -297 -84 -356 -15 -34 41 -30 114 16
+265 64 212 287 710 461 1028 353 646 411 744 781 1335 123 196 191 302 376
+588 269 416 243 586 -93 606 -44 2 -123 0 -175 -5z"/>
+</g></svg>
+    <p class="passagem__txt">Checkout</p>
+  </div>
+
+  <!-- Topo do checkout: a mesma barra escura da loja já rolada, com os links voltando para a home. -->
+<header class="topo is-barra topo--fixo">
+  <nav class="topo__nav" aria-label="Loja">
+    <a class="topo__link" href="index.html#colecao" data-troca data-label="Coleção">Loja</a>
+    <a class="topo__link" href="index.html#colecao" data-troca data-label="Coleção">Jaquetas</a>
+    <a class="topo__link" href="index.html#acessorios" data-troca data-label="Acessórios">Óculos</a>
+    <a class="topo__link" href="index.html#lookbook" data-troca data-label="Lookbook">Lookbook</a>
+  </nav>
+  <a class="topo__marca" href="index.html" data-troca data-label="Nix" aria-label="Nix, voltar à loja"><svg class="topo__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="285 503 2487 1107"><g transform="translate(0.000000,2048.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M18840 15300 c-190 -37 -606 -118 -925 -180 -1117 -215 -1081 -206
+-1177 -305 -92 -95 -830 -1181 -912 -1342 -50 -98 -9 -110 212 -64 202 43
+1463 289 1877 366 356 67 399 93 556 343 51 81 150 237 219 347 552 872 558
+882 514 899 -9 3 -16 6 -17 5 -1 0 -157 -31 -347 -69z"/>
+<path d="M25980 13794 c-530 -34 -775 -63 -1020 -120 -346 -80 -407 -116
+-1100 -644 -36 -27 -137 -102 -225 -166 -88 -64 -185 -136 -215 -159 -70 -54
+-475 -344 -685 -490 -88 -61 -250 -175 -360 -252 -235 -166 -182 -178 -411 96
+-233 278 -505 644 -759 1021 -164 244 -189 267 -307 277 -195 18 -848 -175
+-1363 -404 -574 -255 -1173 -649 -1099 -723 6 -6 60 -24 120 -39 304 -81 383
+-134 758 -520 442 -453 847 -844 1063 -1026 39 -32 69 -64 66 -70 -3 -5 -51
+-44 -106 -85 -113 -83 -537 -415 -649 -508 -328 -272 -416 -345 -578 -486
+-866 -750 -1658 -1615 -2147 -2344 -189 -282 -163 -292 287 -112 501 200 1077
+494 1690 862 528 318 1383 871 1870 1212 295 205 773 526 785 526 6 0 92 -57
+190 -126 204 -143 613 -415 1082 -720 738 -480 882 -609 883 -792 1 -277 -547
+-514 -1751 -756 -449 -91 -1030 -186 -1594 -261 -980 -131 -1767 -211 -3745
+-385 -63 -5 -227 -19 -365 -30 -268 -21 -751 -60 -1060 -85 -312 -26 -1093
+-93 -1510 -131 -344 -31 -714 -67 -1630 -160 -599 -60 -1405 -156 -1900 -225
+-519 -72 -1049 -149 -1242 -179 -103 -17 -262 -42 -353 -56 -1063 -164 -2562
+-451 -3427 -655 -46 -10 -122 -28 -170 -40 -229 -53 -481 -115 -613 -149 -80
+-21 -217 -57 -305 -80 -263 -68 -783 -222 -1108 -327 -69 -22 -44 -35 33 -17
+493 116 1806 352 2715 488 1271 191 3130 403 4380 501 110 8 277 22 370 30
+145 12 414 32 1175 85 673 47 2119 122 3395 175 3448 143 5203 269 6855 491
+2434 326 4253 927 4695 1549 194 273 144 535 -160 841 -230 232 -518 431
+-1340 926 -818 492 -1227 754 -1508 965 -203 153 -318 247 -315 259 3 12 136
+107 568 404 85 58 223 153 305 211 1130 793 1970 1355 2790 1866 234 146 295
+183 573 348 75 45 137 86 140 93 9 27 -76 42 -403 73 -208 20 -1074 35 -1265
+23z"/>
+<path d="M17670 13039 c-350 -33 -782 -116 -1220 -235 -396 -107 -504 -152
+-598 -247 -58 -59 -241 -343 -563 -872 -510 -840 -1007 -1438 -1659 -1996
+-199 -170 -457 -338 -583 -379 -92 -29 -89 40 17 356 130 386 267 716 638
+1534 349 769 357 790 365 998 9 221 -42 362 -191 520 -164 175 -461 276 -734
+251 -426 -39 -1054 -332 -1888 -881 -166 -109 -259 -173 -594 -407 -464 -324
+-1330 -991 -1691 -1301 -39 -34 -73 -59 -76 -56 -3 3 8 27 24 53 17 26 77 129
+133 228 57 99 129 223 160 275 31 52 97 163 145 245 188 322 224 385 300 515
+43 74 113 194 156 265 131 221 185 317 243 434 195 388 160 579 -124 666 -409
+124 -1967 -272 -3111 -793 -36 -16 -103 -47 -150 -68 -258 -116 -842 -425
+-1119 -592 -766 -461 -1416 -969 -1823 -1425 -92 -103 -109 -127 -88 -127 5 0
+101 40 214 90 983 429 1903 743 2717 925 453 101 474 97 366 -79 -23 -39 -81
+-136 -128 -216 -47 -80 -123 -210 -170 -290 -736 -1255 -1259 -2299 -1688
+-3370 -212 -528 -480 -1342 -468 -1423 6 -42 34 -27 198 104 710 568 1442
+1063 2155 1459 254 141 297 170 362 248 411 489 1101 1211 1598 1673 831 770
+1760 1426 2291 1618 206 74 209 50 43 -399 -44 -118 -97 -260 -119 -315 -191
+-495 -385 -1100 -474 -1483 -156 -666 -100 -1115 171 -1362 117 -107 237 -145
+433 -138 113 5 136 9 249 46 477 161 1054 583 1790 1307 452 446 1053 1094
+1247 1344 49 64 72 65 39 1 -17 -33 -104 -253 -162 -410 -205 -557 -286 -903
+-287 -1235 -1 -428 138 -710 419 -847 173 -85 402 -86 689 -3 976 283 2714
+1737 4146 3469 131 159 152 198 83 163 -33 -18 -438 -280 -742 -481 -1039
+-688 -1595 -1019 -1951 -1159 -203 -81 -297 -84 -356 -15 -34 41 -30 114 16
+265 64 212 287 710 461 1028 353 646 411 744 781 1335 123 196 191 302 376
+588 269 416 243 586 -93 606 -44 2 -123 0 -175 -5z"/>
+</g></svg></a>
+  <div class="topo__acoes">
+    <a class="topo__link topo__ajuda" href="index.html#ajuda">Ajuda</a>
+    <a class="topo__icone topo__sacola" href="index.html" aria-label="Voltar à loja" data-conta-sacola>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-.9 11.2H6.5L5.6 8.4Z"/><path d="M9 8.4V7a3 3 0 0 1 6 0v1.4"/></svg>
+      <span class="topo__conta" data-conta>0</span>
+    </a>
+  </div>
+</header>
+
+
+  <main class="checkout" id="conteudo">
+    <div class="wrap">
+      <nav class="migalha" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Sacola</a><span aria-hidden="true">/</span><span aria-current="page">Checkout</span></nav>
+      <div class="checkout__topo">
+        <h1 class="checkout__titulo">Checkout</h1>
+        <p class="checkout__seguro"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V7a3 3 0 0 1 6 0v2"/></svg>Pagamento seguro · troca grátis em 30 dias</p>
+      </div>
+
+      <div class="checkout__grade" data-grade-checkout>
+        <form class="pedido" data-pedido novalidate>
+          <section class="bloco bloco--expresso" aria-labelledby="expresso-titulo">
+            <h2 class="bloco__rotulo" id="expresso-titulo">Pagamento expresso</h2>
+            <div class="expresso">
+              <button class="expresso__b expresso__b--pix" type="button" data-expresso="pix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="m8.2 12 3.8-3.8 3.8 3.8-3.8 3.8Z"/></svg>Pix</button>
+              <button class="expresso__b" type="button" data-expresso="apple">Apple Pay</button>
+              <button class="expresso__b expresso__b--claro" type="button" data-expresso="google">Google Pay</button>
+            </div>
+            <p class="bloco__ou"><span>ou preencha os dados</span></p>
+          </section>
+
+          <fieldset class="bloco">
+            <legend class="bloco__titulo"><span class="bloco__n">01</span>Contato</legend>
+            <div class="campos">
+              <div class="campo campo--cheio"><input id="c-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="c-email">E-mail</label><p class="campo__erro">Confira o e-mail.</p></div>
+              <label class="marca-check"><input type="checkbox" name="novidades" checked><span class="marca-check__caixa" aria-hidden="true"></span>Quero saber dos drops antes de todo mundo</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bloco">
+            <legend class="bloco__titulo"><span class="bloco__n">02</span>Entrega</legend>
+            <div class="campos">
+              <div class="campo campo--cheio"><input id="c-nome" name="nome" autocomplete="name" placeholder=" " required><label for="c-nome">Nome completo</label><p class="campo__erro">Escreva o nome de quem recebe.</p></div>
+              <div class="campo"><input id="c-cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder=" " maxlength="9" required data-mascara="cep"><label for="c-cep">CEP</label><p class="campo__erro">CEP com 8 números.</p></div>
+              <div class="campo"><input id="c-uf" name="uf" autocomplete="address-level1" placeholder=" " maxlength="2" required data-mascara="uf"><label for="c-uf">Estado (UF)</label><p class="campo__erro">Duas letras.</p></div>
+              <div class="campo campo--cheio"><input id="c-end" name="endereco" autocomplete="address-line1" placeholder=" " required><label for="c-end">Endereço</label><p class="campo__erro">Falta o endereço.</p></div>
+              <div class="campo"><input id="c-num" name="numero" inputmode="numeric" placeholder=" " required><label for="c-num">Número</label><p class="campo__erro">Falta o número.</p></div>
+              <div class="campo"><input id="c-comp" name="complemento" autocomplete="address-line2" placeholder=" "><label for="c-comp">Complemento (opcional)</label></div>
+              <div class="campo"><input id="c-bairro" name="bairro" placeholder=" " required><label for="c-bairro">Bairro</label><p class="campo__erro">Falta o bairro.</p></div>
+              <div class="campo"><input id="c-cidade" name="cidade" autocomplete="address-level2" placeholder=" " required><label for="c-cidade">Cidade</label><p class="campo__erro">Falta a cidade.</p></div>
+            </div>
+            <div class="opcoes" role="radiogroup" aria-label="Frete" data-frete-opcoes>
+              <label class="opcao"><input type="radio" name="frete" value="expressa" checked><span class="opcao__txt"><strong>Expressa</strong><span>2 a 4 dias úteis</span></span><span class="opcao__preco" data-preco-frete="expressa">Grátis</span></label>
+              <label class="opcao"><input type="radio" name="frete" value="economica"><span class="opcao__txt"><strong>Econômica</strong><span>6 a 9 dias úteis</span></span><span class="opcao__preco" data-preco-frete="economica">Grátis</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bloco">
+            <legend class="bloco__titulo"><span class="bloco__n">03</span>Pagamento</legend>
+            <div class="abas" role="tablist" aria-label="Forma de pagamento">
+              <button class="aba is-ativa" type="button" role="tab" aria-selected="true" aria-controls="pg-cartao" id="aba-cartao" data-aba="cartao">Cartão</button>
+              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="pg-pix" id="aba-pix" data-aba="pix" tabindex="-1">Pix <span class="aba__selo">−5%</span></button>
+              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="pg-boleto" id="aba-boleto" data-aba="boleto" tabindex="-1">Boleto</button>
+              <span class="abas__marca" aria-hidden="true"></span>
+            </div>
+            <div class="painel" id="pg-cartao" role="tabpanel" aria-labelledby="aba-cartao">
+              <div class="campos">
+                <div class="campo campo--cheio"><input id="c-cartao" name="cartao" inputmode="numeric" autocomplete="cc-number" placeholder=" " maxlength="19" data-mascara="cartao" data-pagamento="cartao" required><label for="c-cartao">Número do cartão</label><p class="campo__erro">Confira o número do cartão.</p></div>
+                <div class="campo"><input id="c-val" name="validade" inputmode="numeric" autocomplete="cc-exp" placeholder=" " maxlength="5" data-mascara="validade" data-pagamento="cartao" required><label for="c-val">Validade (MM/AA)</label><p class="campo__erro">Mês e ano.</p></div>
+                <div class="campo"><input id="c-cvv" name="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder=" " maxlength="4" data-mascara="cvv" data-pagamento="cartao" required><label for="c-cvv">CVV</label><p class="campo__erro">3 ou 4 números.</p></div>
+                <div class="campo campo--cheio"><input id="c-titular" name="titular" autocomplete="cc-name" placeholder=" " data-pagamento="cartao" required><label for="c-titular">Nome impresso no cartão</label><p class="campo__erro">Como está no cartão.</p></div>
+              </div>
+              <div class="parcelas" role="radiogroup" aria-label="Parcelas" data-parcelas-opcoes></div>
+            </div>
+            <div class="painel" id="pg-pix" role="tabpanel" aria-labelledby="aba-pix" hidden>
+              <p class="painel__info">O QR Code aparece quando você finalizar e vale por 30 minutos. No Pix o pedido sai com <strong>5% de desconto</strong>.</p>
+            </div>
+            <div class="painel" id="pg-boleto" role="tabpanel" aria-labelledby="aba-boleto" hidden>
+              <p class="painel__info">O boleto vence em 2 dias úteis. O pedido é separado assim que o pagamento é compensado.</p>
+            </div>
+          </fieldset>
+
+          <button class="botao botao--escuro pedido__finalizar" type="submit" data-finalizar-pedido><span class="botao__txt">Finalizar pedido</span><span class="botao__preco" data-total-botao>R$ 0,00</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+          <p class="pedido__nota">Ao finalizar, você concorda com os termos de compra e a política de trocas.</p>
+        </form>
+
+        <aside class="resumo" aria-labelledby="resumo-titulo">
+          <img class="resumo__img" src="img/caixa.webp" alt="A jaqueta preta dobrada dentro da caixa, com papel de seda" width="900" height="600">
+          <div class="resumo__corpo">
+            <div class="resumo__topo"><h2 class="resumo__titulo" id="resumo-titulo">Sua sacola</h2><a class="resumo__editar" href="index.html">Editar</a></div>
+            <ul class="resumo__itens" data-resumo-itens></ul>
+            <p class="resumo__vazia" data-resumo-vazia hidden>Sua sacola está vazia. <a href="index.html#colecao">Voltar à loja</a></p>
+            <form class="cupom" data-cupom novalidate><label class="sr" for="c-cupom">Cupom</label><input id="c-cupom" placeholder="Cupom de desconto" autocomplete="off"><button type="submit">Aplicar</button><p class="cupom__msg" data-cupom-msg aria-live="polite"></p></form>
+            <dl class="contas">
+              <div><dt>Subtotal</dt><dd data-conta-sub>R$ 0,00</dd></div>
+              <div><dt>Frete</dt><dd data-conta-frete>Grátis</dd></div>
+              <div data-linha-desconto hidden><dt>Desconto</dt><dd data-conta-desc>− R$ 0,00</dd></div>
+              <div class="contas__total"><dt>Total</dt><dd data-conta-total>R$ 0,00</dd></div>
+            </dl>
+            <p class="resumo__parc" data-conta-parc>em até 10x sem juros</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="feito" data-feito hidden aria-labelledby="feito-titulo" tabindex="-1">
+        <p class="rotulo">Pedido <span data-feito-n></span></p>
+        <h2 class="feito__titulo" id="feito-titulo">Recebido.<br>Agora é com a gente.</h2>
+        <p class="feito__txt">Enviamos a confirmação para <strong data-feito-email></strong>. Você recebe o código de rastreio assim que a caixa sair do estoque.</p>
+        <a class="botao" href="index.html"><span class="botao__txt">Voltar à loja</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>
